@@ -25,6 +25,7 @@ module load cuda12.6/toolkit/12.6
 
 eval "$(conda shell.bash hook)"
 conda activate matryoshka-mm
+python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)" || { echo "torch sees no GPU"; exit 4; }
 
 # Read tok_levels directly from the checkpoint's own elastic_config.json via
 # python3 (the same conda-env interpreter used later in this script, line

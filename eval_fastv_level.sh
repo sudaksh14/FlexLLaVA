@@ -34,6 +34,7 @@ LIMIT_ARG=""
 module load cuda12.6/toolkit/12.6
 eval "$(conda shell.bash hook)"
 conda activate matryoshka-mm
+python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)" || { echo "torch sees no GPU"; exit 4; }
 export HF_HOME=/var/scratch/skalra/.cache/huggingface
 export HF_DATASETS_CACHE=/var/scratch/skalra/.cache/huggingface/datasets
 cd /home/skalra/FlexLLaVA
