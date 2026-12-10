@@ -64,7 +64,7 @@ fi
 # glob (which only filters by tok_level + benchmark) silently mixes results
 # from whichever model ran most recently.
 MODEL_TAG=$(basename "$MODEL_PATH")
-LOG_ROOT=/var/scratch/skalra/flexllava/eval_logs
+LOG_ROOT=${OUTROOT:-/var/scratch/skalra/flexllava/eval_logs}   # OUTROOT: write elsewhere (e.g. batch-1 re-evals)
 OUTDIR="${LOG_ROOT}/${MODEL_TAG}/${LABEL}"
 # mmbench_en_dev excluded. Its only real metric is gpt_eval_score, scored in
 # two stages (lmms_eval/tasks/mmbench/mmbench_evals.py):
@@ -115,14 +115,15 @@ nvidia-smi | head -12
 echo "Model:     $MODEL_PATH"
 echo "tok_level: $LEVEL ($LABEL)"
 
-# Set batch size based on GPU VRAM: A40=46GB → 8, A10=24GB → 4, fallback → 1
+# Set batch size based on GPU VRAM: A40=46GB → 8, A10=24GB → 4, fallback → 1; BATCH_SIZE=1 overrides.
+# Batched generation right-pads prompts and padded documents score ~0 (SQA, MME-P), so use BATCH_SIZE=1 for those.
 GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 if echo "$GPU_NAME" | grep -q "A40"; then
-    BATCH_SIZE=8
+    BATCH_SIZE=${BATCH_SIZE:-8}
 elif echo "$GPU_NAME" | grep -q "A10"; then
-    BATCH_SIZE=4
+    BATCH_SIZE=${BATCH_SIZE:-4}
 else
-    BATCH_SIZE=1
+    BATCH_SIZE=${BATCH_SIZE:-1}
 fi
 echo "GPU: $GPU_NAME  →  batch_size=${BATCH_SIZE}"
 

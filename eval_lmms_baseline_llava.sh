@@ -58,7 +58,7 @@ case "$BASE_LLM" in
     *phi*)                                CONV_TEMPLATE="phi" ;;
     *)                                    CONV_TEMPLATE="vicuna_v1" ;;
 esac
-LOG_ROOT=/var/scratch/skalra/flexllava/eval_logs
+LOG_ROOT=${OUTROOT:-/var/scratch/skalra/flexllava/eval_logs}   # OUTROOT: write elsewhere (e.g. batch-1 re-evals)
 OUTDIR="${LOG_ROOT}/${MODEL_TAG}/${LABEL}"
 
 # Same five tasks as the elastic evals so the numbers line up column-for-column.
