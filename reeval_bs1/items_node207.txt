@@ -1,10 +1,9 @@
-# node207, 1 lane: dense, MQT ladder, FastV K=2
+# node207
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
+eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
 eval_lmms_baseline_llava.sh 0 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
 eval_lmms_ladder_mqt.sh 0 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-mqt-finetune
-eval_lmms_ladder_mqt.sh 1 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-mqt-finetune
-eval_lmms_ladder_mqt.sh 2 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-mqt-finetune
-eval_lmms_ladder_mqt.sh 3 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-mqt-finetune
-eval_fastv_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
-eval_fastv_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
-eval_fastv_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
-eval_fastv_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune

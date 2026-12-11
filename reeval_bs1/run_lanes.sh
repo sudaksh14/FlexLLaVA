@@ -15,6 +15,8 @@
 set -uo pipefail
 ITEMS=$1
 cd /home/skalra/FlexLLaVA
+type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
+module load cuda12.6/toolkit/12.6   # without it the GPU nodes look driverless (no nvidia-smi)
 export TASKS=mme,scienceqa_img BATCH_SIZE=1 OUTROOT=/var/scratch/skalra/flexllava/eval_logs_bs1
 NGPU=$(nvidia-smi -L 2>/dev/null | wc -l)
 [ "$NGPU" -ge 1 ] || { echo "no GPU visible"; exit 4; }

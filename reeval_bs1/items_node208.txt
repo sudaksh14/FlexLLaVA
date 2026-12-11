@@ -1,4 +1,4 @@
-# node208, 2 lanes: elastic models (llava_elastic), NEST-VLM first
+# node208
 eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
 eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
 eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
@@ -13,9 +13,3 @@ eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-
 eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-v8-parcel
 eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
 eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
-eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
-eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-lora
-eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
-eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
-eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
-eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
