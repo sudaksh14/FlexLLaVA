@@ -12,12 +12,15 @@
 # The launchers are the normal eval scripts; they read SLURM_ARRAY_TASK_ID, BATCH_SIZE, TASKS and OUTROOT.
 # CUDA: cuda12.6/toolkit/12.6 (matryoshka-mm env, torch +cu12x), loaded by each launcher.
 #   sbatch --gres=gpu:A10:2 --cpus-per-task=64 --nodelist=node208 reeval_bs1/run_lanes.sh <items_file>
+#   MMBench: LANE_TASKS=mmbench_en_dev LANE_OUTROOT=.../eval_logs_mmbench sbatch --export=ALL ... (answers rescored offline)
 set -uo pipefail
 ITEMS=$1
 cd /home/skalra/FlexLLaVA
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda12.6/toolkit/12.6   # without it the GPU nodes look driverless (no nvidia-smi)
-export TASKS=mme,scienceqa_img BATCH_SIZE=1 OUTROOT=/var/scratch/skalra/flexllava/eval_logs_bs1
+export TASKS=${LANE_TASKS:-mme,scienceqa_img} BATCH_SIZE=1 OUTROOT=${LANE_OUTROOT:-/var/scratch/skalra/flexllava/eval_logs_bs1}
+echo "tasks=$TASKS outroot=$OUTROOT"
+unset OPENAI_API_KEY AZURE_API_KEY   # MMBench: rule-based parsing only, nothing sent to an external API
 NGPU=$(nvidia-smi -L 2>/dev/null | wc -l)
 [ "$NGPU" -ge 1 ] || { echo "no GPU visible"; exit 4; }
 mapfile -t LINES < <(grep -v '^\s*#' "$ITEMS" | grep -v '^\s*$')
