@@ -23,6 +23,12 @@ for tree in ("eval_logs_bs1", "eval_logs_mmbench"):
         r = json.load(open(res))
         summary.append({"tree": tree, "ckpt": ckpt, "budget": budget, "dir": run_dir,
                         "results": r.get("results"), "n_samples": r.get("n-samples")})
+        if tree == "eval_logs_bs1":
+            d = json.load(open(f"{run_dir}/scienceqa_img.json"))
+            with open(f"{OUT}/sqa__{ckpt}__{budget}.jsonl", "w") as f:
+                for s in d["logs"]:
+                    f.write(json.dumps({"doc_id": s.get("doc_id"), "exact_match": s.get("exact_match"),
+                                        "target": s.get("target"), "resp": str(s.get("filtered_resps"))[:200]}) + "\n")
         if tree == "eval_logs_mmbench":
             d = json.load(open(f"{run_dir}/mmbench_en_dev.json"))
             rows = []
