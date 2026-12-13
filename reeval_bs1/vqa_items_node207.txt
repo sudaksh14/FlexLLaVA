@@ -1,0 +1,5 @@
+# VQAv2 val, node207, batch 2 (2026-12-13)
+eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-parcel-exact-nolora
