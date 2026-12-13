@@ -1,0 +1,9 @@
+# VQAv2 val, node208, batch 2 (2026-12-13)
+eval_fastv_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
+eval_fastv_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
+eval_fastv_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
+eval_fastv_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/baseline-tinyllama-576tok-finetune
+eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
+eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
