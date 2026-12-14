@@ -1,0 +1,4 @@
+# VQAv2 val, node206 (A40, 2 lanes), batch 2 (2026-12-14): NEST-VLM 64 and 16 tokens, moved off job 28745,
+# whose 30 h limit ends before its own 64/16 items could finish (VQAv2 post-processing alone takes ~2.5 h per item).
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-tinyllama-m3-pool-lora
