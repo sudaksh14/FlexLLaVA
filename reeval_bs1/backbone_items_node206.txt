@@ -1,0 +1,9 @@
+# Batch-1 SQA/MME-P and MMBench-EN dev, other backbones (NTR rho=25% + SSA), node206 (2026-12-14, side-draft generalization section)
+eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-smollm2-m-v8lora-kdon
+eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-smollm2-m-v8lora-kdon
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-smollm2-m-v8lora-kdon
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-smollm2-m-v8lora-kdon
+eval_lmms_level.sh 0 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-mobilellama-m-v8lora-kdoff
+eval_lmms_level.sh 1 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-mobilellama-m-v8lora-kdoff
+eval_lmms_level.sh 2 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-mobilellama-m-v8lora-kdoff
+eval_lmms_level.sh 3 /var/scratch/skalra/flexllava/checkpoints/elastic-finetune-mobilellama-m-v8lora-kdoff
